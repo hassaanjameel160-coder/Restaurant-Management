@@ -4,3 +4,6 @@ server/.env
 client/.env
 dist
 client/dist
+.vercel
+client/.vercel
+server/.vercel
