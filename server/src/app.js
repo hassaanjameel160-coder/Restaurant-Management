@@ -24,7 +24,9 @@ app.use(
       if (allowedOrigins.includes('*') || allowedOrigins.includes(normalized)) {
         return callback(null, true);
       }
-      return callback(new Error(`CORS blocked for origin: ${origin}`));
+      const err = new Error(`CORS blocked for origin: ${origin}`);
+      err.statusCode = 403;
+      return callback(err);
     },
     credentials: true,
   })
