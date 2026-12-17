@@ -31,6 +31,14 @@ app.use(
 );
 app.use(express.json({ limit: '1mb' }));
 
+app.get('/', (req, res) => {
+  res.json({
+    status: 'ok',
+    service: 'Spice Haven Restaurant API',
+    health: '/api/health',
+  });
+});
+
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', service: 'Spice Haven Restaurant API', timestamp: new Date().toISOString() });
 });
